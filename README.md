@@ -1,8 +1,9 @@
 # Outline
 
-I have searched for implementable versions of MA ABE for quantum robustness, and the only credible one is [here](https://github.com/RajWorking/CP-ABE), but it does not work. I recommend that we either:
+I have searched for implementable versions of MA ABE for quantum robustness, and the only credible one is [here](https://github.com/RajWorking/CP-ABE), but it does not work. I recommend that we investigate:
 
 * Implement pairing-based methods using the existing MA ABE libraries, but ramp up security by moving from BLS12-381 to BLS48-581 (256-bit security). This will prove MA ABE approaches, and then move to lattice approaches.
+* FABEO looks to be more developed than FAME [here](https://github.com/DoreenRiepel/FABEO).
 
 ## Lattice-based methods
 The closest code for an implementation of lattice-based ABE is [here](https://github.com/RajWorking/CP-ABE), but it does not work in tests. The paper it is based on is:
