@@ -69,7 +69,7 @@ Ciphertext JSON:
 ```
 
 ## Non-collusion PQC ABE
-The problem with this code is that the authorities can collude to rebuild the key. With the second code example [here](https://github.com/billbuchanan/cp_abe/blob/main/main2_nocol.py), we overcome collusion:
+The problem with this code is that the authorities can collude to rebuild the key. With the second code example [here](https://github.com/billbuchanan/cp_abe/blob/main/version_2.py), we overcome collusion:
 
 
 <img width="1204" height="850" alt="image" src="https://github.com/user-attachments/assets/a4199f48-5dc9-4075-93b0-502e5a561bbe" />
@@ -86,3 +86,6 @@ Carol access denied
 Colluders eligible: False
 Collusion test complete
 ```
+
+## PQC with trust
+In this code [here](https://github.com/billbuchanan/cp_abe/blob/main/version_3.py), we have Shamir secret sharing for the policy and where each authority can check the policy - Distributed Post-Quantum Attribute-Controlled Encryption (DPQ-ACE).
