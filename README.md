@@ -88,4 +88,18 @@ Collusion test complete
 ```
 
 ## PQC with trust
-In this code [here](https://github.com/billbuchanan/cp_abe/blob/main/version_3.py), we have Shamir secret sharing for the policy and where each authority can check the policy - Distributed Post-Quantum Attribute-Controlled Encryption (DPQ-ACE).
+In this code [here](https://github.com/billbuchanan/cp_abe/blob/main/version_3.py), we have Shamir secret sharing for the policy and where each authority can check the policy - Distributed Post-Quantum Attribute-Controlled Encryption (DPQ-ACE). A sample run is:
+
+```
+PASS: authorised Dave
+PASS: authorised Eve
+PASS: Alice denied
+PASS: Bob denied
+PASS: cross-user approval pooling
+PASS: revocation blocks fresh release
+PASS: old approvals cannot authorise new request
+PASS: already released shares remain usable (expected limitation)
+PASS: manifest tampering
+All tests passed.
+
+```
