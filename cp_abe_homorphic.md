@@ -57,7 +57,7 @@ b1  b2  (b1.b2)  (b1.NOT(b2)  Z
 1   1   1         0           1
 
 ```
-The coding for this is:
+The coding for this is [here]([https://asecuritysite.com/openfhe/openfhe_09cpp](https://asecuritysite.com/openfhe/openfhe_09cpp_pke)):
 
 ```
 
