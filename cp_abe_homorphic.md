@@ -10,7 +10,7 @@ or public key cryptography:
 For privacy, it is best to use the public key methods. Overall, we can use BGV/BFV for integer manipulations, CKKS for floating point operations, or  DM(FHEW) and CGGI(TFHE) for Boolean operations. 
 
 ## DM (FHEW) and CGGI (TFHE)
-The work in the 3rd generation of the method outlined the FHEW scheme [2] that allowed for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) [1]. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes [3]. 
+The work in the 3rd generation of Fully Homomorphic Encryption (FHE) outlined the FHEW scheme [2] and that allows for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) [1]. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes [3]. 
 
 Overall, the standard gates that we implement are AND/NAND, OR/NOR, XOR/XNOR, MUX and Majority. The input to the gates are cipher bits. An example of coding with Figure 1 is [here]([https://asecuritysite.com/openfhe/openfhe_09cpp](https://asecuritysite.com/openfhe/openfhe_09cpp_pke)).  For this, we initially generate a key pair for the encryption, and a cipher context:
 
