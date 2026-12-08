@@ -7,7 +7,7 @@ I have searched for implementable versions of MA ABE for quantum robustness, and
 * Using Fully Homomorphic Encryption [here](https://github.com/billbuchanan/cp_abe/blob/main/cp_abe_homorphic.md).
 
 ## Lattice-based methods
-The closest code for an implementation of lattice-based ABE is [here](https://github.com/RajWorking/CP-ABE), but it does not work in tests. The paper it is based on is:
+The closest code for a lattice-based ABE implementation is [here](https://github.com/RajWorking/CP-ABE), but it does not pass tests. The paper it is based on is:
 
 
 An Efficient and Secure Post-Quantum Multi-Authority Ciphertext-Policy Attribute-Based Encryption Method Using Lattice (IEEE INFOCOM 2023).
