@@ -125,7 +125,33 @@ int64_t b1=0, b2=0;
 }
 
 ```
+We can have more complex logic operations such as:
 
+<img width="201" height="24" alt="image" src="https://github.com/user-attachments/assets/565cc4a0-60a0-4b86-89e0-f799ae4a043c" />
+
+and which is implemented [here](https://asecuritysite.com/openfhe/openfhe_12cpp_pke). This is z=OR(c,AND(c,a,b),c). A sample run of this is:
+
+```
+A B C | Z
+------|--
+0 0 0 | 0
+0 0 1 | 1
+0 1 0 | 0
+0 1 1 | 1
+1 0 0 | 0
+1 0 1 | 1
+1 1 0 | 1
+1 1 1 | 1
+```
+## Implementing as CP-ABE
+For this, we can use homomorphic encryption to encrypt the attributes, and then process the logical for the policy. For example, we could have a="University: Researcher", b="University: Admin", and c="Industry: Sales", and have a policy of ("university: researcher" and "university: admin") or "industry: sales".  This is the same as:
+
+<img width="201" height="24" alt="image" src="https://github.com/user-attachments/assets/565cc4a0-60a0-4b86-89e0-f799ae4a043c" />
+
+The attributes could then be encrypted with the public key, and then processed to give a result. The associated private key would then decrypt the result to give the output of the policy. A 1 identifies that the policy is successful; otherwise, a 0 gives an unsuccessful result. We could also use BGV to set several bits in a field, and then process with the required logic.
+
+## Other homomorphic examples 
+There are other fully homomorphic examples [here](https://asecuritysite.com/openfhe/). Note that these will be slow as they are run on a CPU. For improved performance, we need a GPU as a processor.
 
 # References
 [1] Ducas, L., & Micciancio, D. (2015, April). FHEW: bootstrapping homomorphic encryption in less than a second. In Annual international conference on the theory and applications of cryptographic techniques (pp. 617–640). Berlin, Heidelberg: Springer Berlin Heidelberg.
