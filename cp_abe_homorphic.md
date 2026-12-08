@@ -416,8 +416,11 @@ int main(int argc, char* argv[]) {
 
 ```
 
-### Transfering to the client
+### Transferring to the client
 If we do not want to use a trusted enclave, we can use collective public-key switching to transfer the encrypted result to that recipient's public key.
+
+<img width="1046" height="699" alt="image" src="https://github.com/user-attachments/assets/7d14725d-d97b-4bfe-ad70-edb061ec3da5" />
+
 
 
 ## Other homomorphic examples 
