@@ -127,7 +127,7 @@ int64_t b1=0, b2=0;
 ```
 We can have more complex logic operations such as:
 
-<img width="201" height="24" alt="image" src="https://github.com/user-attachments/assets/565cc4a0-60a0-4b86-89e0-f799ae4a043c" />
+<img width="106" height="28" alt="image" src="https://github.com/user-attachments/assets/0e8cad1c-8fe4-47a0-8582-afaeca19ae73" />
 
 and which is implemented [here](https://asecuritysite.com/openfhe/openfhe_12cpp_pke). This is z=OR(c,AND(c,a,b),c). A sample run of this is:
 
@@ -146,7 +146,7 @@ A B C | Z
 ## Implementing as CP-ABE
 For this, we can use homomorphic encryption to encrypt the attributes, and then process the logical for the policy. For example, we could have a="University: Researcher", b="University: Admin", and c="Industry: Sales", and have a policy of ("university: researcher" and "university: admin") or "industry: sales".  This is the same as:
 
-<img width="201" height="24" alt="image" src="https://github.com/user-attachments/assets/565cc4a0-60a0-4b86-89e0-f799ae4a043c" />
+<img width="106" height="28" alt="image" src="https://github.com/user-attachments/assets/0e8cad1c-8fe4-47a0-8582-afaeca19ae73" />
 
 The attributes could then be encrypted with the public key, and then processed to give a result. The associated private key would then decrypt the result to give the output of the policy. A 1 identifies that the policy is successful; otherwise, a 0 gives an unsuccessful result. We could also use BGV to set several bits in a field, and then process with the required logic.
 
