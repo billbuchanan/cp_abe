@@ -1,9 +1,9 @@
-# Using Homomorphic Encryption for CP-ABE
-With homomorphic encryption, we can either use symmetric key methods:
+# Using Homomorphic Encryption for MA CP-ABE
+With homomorphic encryption, we can use either symmetric key methods:
 
 <img width="1768" height="785" alt="image" src="https://github.com/user-attachments/assets/118fec07-25aa-46f3-9467-0a892baa4de8" />
 
-or use public key cryptography:
+or public key cryptography:
 
 <img width="1727" height="785" alt="image" src="https://github.com/user-attachments/assets/4d84eade-6efe-4761-ae40-c67ac9a93bfc" />
 
