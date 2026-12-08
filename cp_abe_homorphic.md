@@ -9,8 +9,8 @@ or use public key cryptography:
 
 For privacy, it is best to use the public key methods. Overall, we can use BGV/BFV for integer manipulations, CKKS for floating point operations, or  DM(FHEW) and CGGI(TFHE) for Boolean operations. 
 
-## DM(FHEW) and CGGI(TFHE)
-The work in the 3rd generation of the method outlined the FHEW scheme \cite{chillotti2016faster} that allowed for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) \cite{ducas2015fhew}. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes \cite{chillotti2020tfhe}. 
+## DM (FHEW) and CGGI (TFHE)
+The work in the 3rd generation of the method outlined the FHEW scheme [2] that allowed for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) [1]. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes [3]. 
 
 Overall, the standard gates that we implement are AND/NAND, OR/NOR, XOR/XNOR, MUX and Majority. The input to the gates are cipher bits. An example of coding with Figure 1 is [here]([https://asecuritysite.com/openfhe/openfhe_09cpp](https://asecuritysite.com/openfhe/openfhe_09cpp_pke)).  For this, we initially generate a key pair for the encryption, and a cipher context:
 
@@ -35,7 +35,7 @@ We can then encrypt with the public key from the key pair:
     auto bit2 = cc.Encrypt(cc.GetPublicKey(), b2);
 ```
 
-We use a TOY example as it is faster, but less secure. Other modes are MEDIUM, STD192, and STD25, and which give increased security levels. Next we can encrypt the input bits, and define our circuit using the EvalBinGate() method and AND, OR, NAND, NOR, XOR, and XNOR operations:
+We use a TOY example as it is faster, but less secure. Other modes are MEDIUM, STD192, and STD25, and which give increased security levels. Next, we can encrypt the input bits, and define our circuit using the EvalBinGate() method and AND, OR, NAND, NOR, XOR, and XNOR operations:
 ```
     auto ctAND1 = cc.EvalBinGate(AND, bit1, bit2);
     auto bit2Not = cc.EvalNOT(bit2);
@@ -126,3 +126,14 @@ int64_t b1=0, b2=0;
 
 ```
 
+
+# References
+[1] Ducas, L., & Micciancio, D. (2015, April). FHEW: bootstrapping homomorphic encryption in less than a second. In Annual international conference on the theory and applications of cryptographic techniques (pp. 617–640). Berlin, Heidelberg: Springer Berlin Heidelberg.
+
+[2] I. Chillotti, N. Gama, M. Georgieva, and M. Izabachene, “Faster fully homomorphic encryption: Bootstrapping in less than 0.1 seconds,” in Advances in Cryptology–ASIACRYPT 2016: 22nd International Conference on the Theory and Application of Cryptology and Information Security, Hanoi, Vietnam, December 4-8, 2016, Proceedings, Part I 22. Springer, 2016, pp. 3–33
+
+[3] Chillotti, N. Gama, M. Georgieva, and M. Izabachène, “Tfhe: fast fully homomorphic encryption over the torus,” Journal of Cryptology, vol. 33, no. 1, pp. 34–91, 2020.
+
+[4] Gama, N., Izabachène, M., Nguyen, P. Q., & Xie, X. (2016). Structural lattice reduction: generalized worst-case to average-case reductions and homomorphic cryptosystems. In Advances in Cryptology–EUROCRYPT 2016: 35th Annual International Conference on the Theory and Applications of Cryptographic Techniques, Vienna, Austria, May 8–12, 2016, Proceedings, Part II 35 (pp. 528–558). Springer Berlin Heidelberg.
+
+[5] Alperin-Sheriff, J., & Peikert, C. (2014). Faster bootstrapping with polynomial error. In Advances in Cryptology–CRYPTO 2014: 34th Annual Cryptology Conference, Santa Barbara, CA, USA, August 17-21, 2014, Proceedings, Part I 34 (pp. 297-314). Springer Berlin Heidelberg.
