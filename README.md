@@ -14,7 +14,7 @@ An Efficient and Secure Post-Quantum Multi-Authority Ciphertext-Policy Attribute
 
 This code does not run MA CP-ABE: [here](github.com/remigerme/CP-ABE?utm_source=chatgpt.com) or [here](https://github.com/eOnofri04/Cross-primitive-comparison-in-CP-ABE)
 
-## Simple all-or-nothing share
+## Simple all-or-nothing share (Version 1)
 For this, we have:
 
 <img width="1174" height="862" alt="image" src="https://github.com/user-attachments/assets/65235341-8572-4932-9c17-aa23678ca861" />
@@ -68,7 +68,7 @@ Ciphertext JSON:
 }
 ```
 
-## Non-collusion PQC ABE
+## Non-collusion PQC ABE (Version 2)
 The problem with this code is that the authorities can collude to rebuild the key. With the second code example [here](https://github.com/billbuchanan/cp_abe/blob/main/version_2.py), we overcome collusion:
 
 
@@ -87,7 +87,7 @@ Colluders eligible: False
 Collusion test complete
 ```
 
-## PQC with trust
+## PQC with trust (Version 3)
 In this code [here](https://github.com/billbuchanan/cp_abe/blob/main/version_3.py), we have Shamir secret sharing for the policy and where each authority can check the policy - Distributed Post-Quantum Attribute-Controlled Encryption (DPQ-ACE). A sample run is:
 
 ```
