@@ -12,12 +12,31 @@ For privacy, it is best to use the public key methods. Overall, we can use BGV/B
 ## DM(FHEW) and CGGI(TFHE)
 The work in the 3rd generation of the method outlined the FHEW scheme \cite{chillotti2016faster} that allowed for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) \cite{ducas2015fhew}. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes \cite{chillotti2020tfhe}. 
 
-Overall, the standard gates that we implement are AND/NAND, OR/NOR, XOR/XNOR, MUX and Majority. The input to the gates are cipher bits. An example of coding with Figure 1 is [here](https://asecuritysite.com/openfhe/openfhe_09cpp):
+Overall, the standard gates that we implement are AND/NAND, OR/NOR, XOR/XNOR, MUX and Majority. The input to the gates are cipher bits. An example of coding with Figure 1 is [here]([https://asecuritysite.com/openfhe/openfhe_09cpp](https://asecuritysite.com/openfhe/openfhe_09cpp_pke)).  For this, we initially generate a key pair for the encryption, and a cipher context:
 
 ```
-    auto bit1 = cc.Encrypt(sk, b1);
-    auto bit2 = cc.Encrypt(sk, b2);
+    auto cc = BinFHEContext();
+    // We can use TOY, MEDIUM, STD192, and STD256.
+    cc.GenerateBinFHEContext(TOY);
 
+    auto sk = cc.KeyGen();
+
+    std::cout << "Generating the bootstrapping keys... public keys" << std::endl;
+
+    // Generate the bootstrapping keys (refresh, switching and public keys)
+    cc.BTKeyGen(sk, PUB_ENCRYPT);
+```
+
+We can then encrypt with the public key from the key pair:
+```
+    cc.BTKeyGen(sk, PUB_ENCRYPT);
+
+    auto bit1 = cc.Encrypt(cc.GetPublicKey(), b1);
+    auto bit2 = cc.Encrypt(cc.GetPublicKey(), b2);
+```
+
+We use a TOY example as it is faster, but less secure. Other modes are MEDIUM, STD192, and STD25, and which give increased security levels. Next we can encrypt the input bits, and define our circuit using the EvalBinGate() method and AND, OR, NAND, NOR, XOR, and XNOR operations:
+```
     auto ctAND1 = cc.EvalBinGate(AND, bit1, bit2);
     auto bit2Not = cc.EvalNOT(bit2);
     auto ctAND2 = cc.EvalBinGate(AND, bit2Not, bit1);
