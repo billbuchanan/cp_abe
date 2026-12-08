@@ -416,6 +416,9 @@ int main(int argc, char* argv[]) {
 
 ```
 
+### Transfering to the client
+If we do not want to use a trusted enclave, we can use collective public-key switching to transfer the encrypted result to that recipient's public key.
+
 
 ## Other homomorphic examples 
 There are other fully homomorphic examples [here](https://asecuritysite.com/openfhe/). Note that these will be slow as they are run on a CPU. For improved performance, we need a GPU as a processor.
