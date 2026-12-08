@@ -1,1 +1,30 @@
+# Using Homomorphic Encryption for CP-ABE
+With homomorphic encryption, we can either use symmetric key methods:
+
+<img width="1768" height="785" alt="image" src="https://github.com/user-attachments/assets/118fec07-25aa-46f3-9467-0a892baa4de8" />
+
+or use public key cryptography:
+
+<img width="1727" height="785" alt="image" src="https://github.com/user-attachments/assets/4d84eade-6efe-4761-ae40-c67ac9a93bfc" />
+
+For privacy, it is best to use the public key methods. Overall, we can use BGV/BFV for integer manipulations, CKKS for floating point operations, or  DM(FHEW) and CGGI(TFHE) for Boolean operations. 
+
+## DM(FHEW) and CGGI(TFHE)
+The work in the 3rd generation of the method outlined the FHEW scheme \cite{chillotti2016faster} that allowed for the refreshing of ciphertexts after every operation. This reduced the bootstrapping time to less than a second. It can be used with the bootstrapping technique proposed by Ducas and Micciancio (DM) \cite{ducas2015fhew}. Overall, FHEW uses Boolean gates applied to cipher data bits, and which simplifies the bootstrapping process. An enhancement for DM(FHEW) is to use the CGGI(TFHE) schemes \cite{chillotti2020tfhe}. 
+
+Overall, the standard gates that we implement are AND/NAND, OR/NOR, XOR/XNOR, MUX and Majority. The input to the gates are cipher bits. An example of coding with Figure 1 is [here](https://asecuritysite.com/openfhe/openfhe_09cpp):
+
+```
+    auto bit1 = cc.Encrypt(sk, b1);
+    auto bit2 = cc.Encrypt(sk, b2);
+
+    auto ctAND1 = cc.EvalBinGate(AND, bit1, bit2);
+    auto bit2Not = cc.EvalNOT(bit2);
+    auto ctAND2 = cc.EvalBinGate(AND, bit2Not, bit1);
+    auto ctResult = cc.EvalBinGate(OR, ctAND1, ctAND2);
+```
+
+<img width="2138" height="960" alt="image" src="https://github.com/user-attachments/assets/6ddc6fb6-e92f-4ca8-bfc4-bc180ba11b29" />
+Figure 1
+
 
