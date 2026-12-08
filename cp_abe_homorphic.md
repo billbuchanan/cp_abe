@@ -151,11 +151,18 @@ For this, we can use homomorphic encryption to encrypt the attributes, and then 
 The attributes could then be encrypted with the public key, and then processed to give a result. The associated private key would then decrypt the result to give the output of the policy. A 1 identifies that the policy is successful; otherwise, a 0 gives an unsuccessful result. We could also use BGV to set several bits in a field, and then process with the required logic.
 
 ## Recovering the secret key
+### XOR key share
 One method to recover the encryption key is to use homomorphic XOR function, and where we simply provide each party with an XOR share, and then get them to encrypt with the required public key:
 
-Enc_Key = XOR(Enc(pk,Key_A), Enc(pk,Key_B))
+C_A = Enc(pk,A)
+
+C_B = Enc(pk,B) 
+
+Enc_Key = XOR(C_A, C_B)
 
 Key = Dec(sk,Enc_Key)
+
+### Shamir shares
 
 Another method is to use threshold encryption to split the decryption process into a number of key shares. With Shamir shares, we have a threshold value (t) for n shares. To recover the data, we can implement an any t-from-n approach. In this case, we have Bob, Alice and Carol, where we lose Bob's share, but can still recover the data. We will use the BFV method for the encryption of integers [here](https://asecuritysite.com/openfhe/openfhe_33cpp):
 
