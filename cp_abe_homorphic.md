@@ -129,7 +129,7 @@ We can have more complex logic operations such as:
 
 <img width="106" height="28" alt="image" src="https://github.com/user-attachments/assets/0e8cad1c-8fe4-47a0-8582-afaeca19ae73" />
 
-and which is implemented [here](https://asecuritysite.com/openfhe/openfhe_12cpp_pke). This is z=OR(c,AND(c,a,b),c). A sample run of this is:
+and which is implemented [here](https://asecuritysite.com/openfhe/openfhe_12cpp_pke). This is z=OR(c,AND(a,b)). A sample run of this is:
 
 ```
 A B C | Z
