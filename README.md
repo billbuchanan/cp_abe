@@ -12,7 +12,7 @@ The closest code for a lattice-based ABE implementation is [here](https://github
 
 An Efficient and Secure Post-Quantum Multi-Authority Ciphertext-Policy Attribute-Based Encryption Method Using Lattice (IEEE INFOCOM 2023).
 
-This code does not run MA CP-ABE: [here](github.com/remigerme/CP-ABE?utm_source=chatgpt.com) or [here](https://github.com/eOnofri04/Cross-primitive-comparison-in-CP-ABE)
+This code does not run MA CP-ABE: [here](github.com/remigerme/CP-ABE) or [here](https://github.com/eOnofri04/Cross-primitive-comparison-in-CP-ABE)
 
 ## Simple all-or-nothing share (Version 1)
 For this, we have:
